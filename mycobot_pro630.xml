@@ -1,0 +1,124 @@
+<mujoco model="mycobot_pro630">
+  <!-- ========================================================================
+       Elephant Robotics myCobot Pro 630 (6-DoF Collaborative Robot Arm)
+       Source meshes  : official SolidWorks STL from elephantrobotics/mycobot_ros
+       Kinematics     : exact match to pro630.urdf & RoboFlow MDH:
+                        a=[0, 0, 269, 266, 0, 0] mm, d=[205, 0, 0, 88, 95, 53] mm
+       Joint zero ref : upright CAD pose (q_rf_deg = rad2deg(qpos) + [0,-90,0,-90,0,0])
+       Total arm mass : 7.224 kg
+       ======================================================================== -->
+  <compiler angle="radian" meshdir="assets/arm" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <default>
+    <default class="pro630">
+      <joint type="hinge" limited="true" damping="0.8" armature="0.02" frictionloss="0.05"/>
+      <default class="pro630_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0"/>
+      </default>
+      <default class="pro630_collision">
+        <geom contype="1" conaffinity="1" group="3" rgba="0.85 0.35 0.2 0.35" density="0"
+              friction="0.8 0.01 0.001"/>
+      </default>
+      <default class="pro630_base_act">
+        <position kp="600" kv="30" forcelimited="true" forcerange="-80 80"/>
+      </default>
+      <default class="pro630_wrist_act">
+        <position kp="250" kv="12" forcelimited="true" forcerange="-28 28"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="pro630_carbon" rgba="0.16 0.17 0.19 1" specular="0.35" shininess="0.5"/>
+    <material name="pro630_body" rgba="0.93 0.94 0.96 1" specular="0.3" shininess="0.4"/>
+    <material name="pro630_joint_cap" rgba="0.22 0.24 0.28 1" specular="0.4" shininess="0.5"/>
+    <material name="pro630_flange" rgba="0.72 0.74 0.78 1" specular="0.6" shininess="0.7"/>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="J1_Link" file="J1_Link.STL"/>
+    <mesh name="J2_Link" file="J2_Link.STL"/>
+    <mesh name="J3_Link" file="J3_Link.STL"/>
+    <mesh name="J4_Link" file="J4_Link.STL"/>
+    <mesh name="J5_Link" file="J5_Link.STL"/>
+    <mesh name="J6_Link" file="J6_Link.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0" childclass="pro630">
+      <inertial pos="-0.016134 -0.000162 0.055424" mass="1.6580" fullinertia="0.00386228 0.00526479 0.00413846 -0.00001535 -0.00040542 -0.00000523"/>
+      <geom name="base_vis" class="pro630_visual" mesh="base_link" material="pro630_body"/>
+      <geom name="base_col_cyl" class="pro630_collision" type="cylinder" size="0.062 0.079" pos="0 0 0.079"/>
+      <geom name="base_col_plug" class="pro630_collision" type="box" size="0.024 0.032 0.025" pos="-0.076 0 0.025"/>
+
+      <body name="j1_link" pos="0 0 0.1605">
+        <inertial pos="-0.000001 0.014460 0.038109" mass="1.5670" fullinertia="0.00118092 0.00080230 0.00115017 -0.00000002 0.00000001 0.00006242"/>
+        <joint name="joint1" axis="0 0 1" range="-3.141593 3.141593"/>
+        <geom name="j1_vis" class="pro630_visual" mesh="J1_Link" material="pro630_body"/>
+        <geom name="j1_col" class="pro630_collision" type="cylinder" size="0.035 0.039" pos="0 0 0.039"/>
+        <geom name="j1_col_side" class="pro630_collision" type="cylinder" size="0.035 0.028" pos="0 0.030 0.0445" quat="0.70710678 0.70710678 0 0"/>
+
+        <body name="j2_link" pos="0 0.0605 0.0445">
+          <inertial pos="-0.000005 0.034120 0.134619" mass="0.7720" fullinertia="0.00728371 0.00730200 0.00044994 -0.00000002 -0.00000017 0.00000300"/>
+          <joint name="joint2" axis="0 1 0" range="-3.141593 3.141593"/>
+          <geom name="j2_vis" class="pro630_visual" mesh="J2_Link" material="pro630_body"/>
+          <geom name="j2_col" class="pro630_collision" type="capsule" fromto="0 0.033 0  0 0.033 0.269" size="0.035"/>
+
+          <body name="j3_link" pos="0 -0.0005 0.269">
+            <inertial pos="0.000001 -0.056009 0.119152" mass="2.3850" fullinertia="0.03146381 0.03091935 0.00168344 0.00000040 -0.00000234 -0.00163836"/>
+            <joint name="joint3" axis="0 1 0" range="-2.617994 2.617994"/>
+            <geom name="j3_vis" class="pro630_visual" mesh="J3_Link" material="pro630_body"/>
+            <geom name="j3_col" class="pro630_collision" type="capsule" fromto="0 -0.056 0  0 -0.056 0.266" size="0.034"/>
+
+            <body name="j4_link" pos="0 -0.0105 0.266">
+              <inertial pos="0.000000 0.032564 0.013942" mass="0.5620" fullinertia="0.00032265 0.00032429 0.00020474 0.00000000 0.00000000 0.00003112"/>
+              <joint name="joint4" axis="0 1 0" range="-2.967060 2.967060"/>
+              <geom name="j4_vis" class="pro630_visual" mesh="J4_Link" material="pro630_body"/>
+              <geom name="j4_col_ax" class="pro630_collision" type="cylinder" size="0.030 0.033" pos="0 0.033 0" quat="0.70710678 0.70710678 0 0"/>
+              <geom name="j4_col_up" class="pro630_collision" type="cylinder" size="0.030 0.027" pos="0 0.0385 0.027"/>
+
+              <body name="j5_link" pos="0 0.0385 0.054" quat="0 0 0 1">
+                <inertial pos="0.000000 0.001300 0.035904" mass="0.2280" fullinertia="0.00034524 0.00023027 0.00030387 -0.00000001 -0.00000002 0.00001445"/>
+                <joint name="joint5" axis="0 0 1" range="-2.932153 2.932153"/>
+                <geom name="j5_vis" class="pro630_visual" mesh="J5_Link" material="pro630_body"/>
+                <geom name="j5_col" class="pro630_collision" type="cylinder" size="0.030 0.035" pos="0 0 0.035"/>
+                <geom name="j5_col_w" class="pro630_collision" type="cylinder" size="0.030 0.022" pos="0 -0.021 0.041" quat="0.70710678 0.70710678 0 0"/>
+
+                <body name="j6_link" pos="0 -0.043 0.041">
+                  <inertial pos="-0.000000 -0.004522 -0.000194" mass="0.0520" fullinertia="0.00001536 0.00002943 0.00001507 0.00000001 0.00000000 0.00000000"/>
+                  <joint name="joint6" axis="0 -1 0" range="-3.036873 3.036873"/>
+                  <geom name="j6_vis" class="pro630_visual" mesh="J6_Link" material="pro630_body"/>
+                  <geom name="j6_col" class="pro630_collision" type="cylinder" size="0.030 0.0075" pos="0 -0.0025 0" quat="0.70710678 0.70710678 0 0"/>
+                  <!-- Flange frame matches RoboFlow MDH frame 6: origin at flange face, +Z outward -->
+                  <site name="flange" pos="0 -0.010 0" quat="0.70710678 0.70710678 0 0" size="0.005" rgba="1 0.2 0.2 1" group="4"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="j1_link"/>
+    <exclude body1="j1_link" body2="j2_link"/>
+    <exclude body1="j2_link" body2="j3_link"/>
+    <exclude body1="j3_link" body2="j4_link"/>
+    <exclude body1="j4_link" body2="j5_link"/>
+    <exclude body1="j5_link" body2="j6_link"/>
+    <exclude body1="j4_link" body2="j6_link"/>
+  </contact>
+
+  <actuator>
+    <position name="act_joint1" joint="joint1" class="pro630_base_act" ctrlrange="-3.141593 3.141593"/>
+    <position name="act_joint2" joint="joint2" class="pro630_base_act" ctrlrange="-3.141593 3.141593"/>
+    <position name="act_joint3" joint="joint3" class="pro630_base_act" ctrlrange="-2.617994 2.617994"/>
+    <position name="act_joint4" joint="joint4" class="pro630_wrist_act" ctrlrange="-2.967060 2.967060"/>
+    <position name="act_joint5" joint="joint5" class="pro630_wrist_act" ctrlrange="-2.932153 2.932153"/>
+    <position name="act_joint6" joint="joint6" class="pro630_wrist_act" ctrlrange="-3.036873 3.036873"/>
+  </actuator>
+
+  <keyframe>
+    <key name="upright" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

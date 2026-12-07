@@ -1,0 +1,147 @@
+<mujoco model="mygripper_f100">
+  <!-- ========================================================================
+       Elephant Robotics myGripper F100 Force-Controlled Parallel Gripper
+       Source meshes  : official Collada (.dae) from elephantrobotics/mycobot_ros
+                        (pro_force_gripper / force_control_gripper)
+       Frame          : root origin at J6 mounting flange face, +Z outward
+       Stroke         : 0.00 .. 100.00 mm (ctrl 0.0 = closed, 1.0 = 100 mm open)
+       Mass           : 0.340 kg gripper + 0.035 kg mounting bracket = 0.375 kg
+       ======================================================================== -->
+  <compiler angle="radian" meshdir="assets/f100" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <default>
+    <default class="f100">
+      <joint type="hinge" axis="0 0 1" limited="true" damping="0.05" armature="0.002" frictionloss="0.005"/>
+      <default class="f100_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0"/>
+      </default>
+      <default class="f100_collision">
+        <geom contype="1" conaffinity="1" group="3" rgba="0.2 0.75 0.85 0.35" density="0"
+              condim="4" friction="1.2 0.02 0.002" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="f100_bracket" rgba="0.18 0.19 0.22 1" specular="0.4" shininess="0.5"/>
+    <material name="f100_shell" rgba="0.94 0.94 0.96 1" specular="0.25" shininess="0.35"/>
+    <material name="f100_link" rgba="0.76 0.78 0.82 1" specular="0.5" shininess="0.6"/>
+    <material name="f100_pad" rgba="0.16 0.17 0.20 1" specular="0.15" shininess="0.2"/>
+    <mesh name="f100_conn" file="mygripper_f100_connection.stl"/>
+    <mesh name="f100_base_mesh" file="pro_gripper_base.stl"/>
+    <mesh name="f100_left1_mesh" file="pro_gripper_left1.stl"/>
+    <mesh name="f100_left2_mesh" file="pro_gripper_left2.stl"/>
+    <mesh name="f100_left3_mesh" file="pro_gripper_left3.stl"/>
+    <mesh name="f100_right1_mesh" file="pro_gripper_right1.stl"/>
+    <mesh name="f100_right2_mesh" file="pro_gripper_right2.stl"/>
+    <mesh name="f100_right3_mesh" file="pro_gripper_right3.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="f100_mount" pos="0 0 0" childclass="f100">
+      <inertial pos="-0.000000 0.002463 0.004970" mass="0.03500" fullinertia="0.00001515 0.00001102 0.00002471 0.00000000 0.00000000 0.00000077"/>
+      <geom name="f100_conn_vis" class="f100_visual" mesh="f100_conn" pos="0.030000 -0.031000 0.003650" quat="0.70710678 0.00000000 0.00000000 0.70710678" material="f100_bracket"/>
+      <geom name="f100_conn_col" class="f100_collision" type="cylinder" size="0.030 0.004" pos="0 0 0.004"/>
+
+      <body name="f100_base" pos="0.000000 0.003000 0.040050" quat="0.00000000 0.00000000 0.70710678 0.70710678">
+        <inertial pos="-0.000343 0.007807 -0.003447" mass="0.22406" fullinertia="0.00017010 0.00019315 0.00020276 0.00000058 0.00000175 0.00000676"/>
+        <geom name="f100_base_vis" class="f100_visual" mesh="f100_base_mesh" pos="-0.107000 0.012000 0.000000" quat="0.50000000 0.50000000 0.50000000 0.50000000" material="f100_shell"/>
+        <geom name="f100_base_col" class="f100_collision" type="box" size="0.048 0.038 0.030" pos="0 0.010 0"/>
+
+        <site name="tcp" pos="0.000000 0.114250 -0.021750" quat="0.70710678 -0.70710678 0 0" size="0.004" rgba="0.15 0.9 0.3 1" group="4"/>
+
+        <!-- Left 4-bar finger assembly -->
+        <body name="f100_left3" pos="-0.018 0.016 -0.020" quat="0.99996129 0.00000000 0.00000000 0.00879889">
+          <inertial pos="0.000983 0.019489 -0.000566" mass="0.02108" fullinertia="0.00001027 0.00000204 0.00001212 -0.00000125 0.00000000 0.00000006"/>
+          <joint name="f100_driver" range="0 0.880005"/>
+          <geom name="f100_left3_vis" class="f100_visual" mesh="f100_left3_mesh" pos="0.000000 -0.030000 0.012000" quat="-0.50000000 0.50000000 -0.50000000 0.50000000" material="f100_link"/>
+          <geom name="f100_left3_col" class="f100_collision" type="box" size="0.011 0.034 0.004" pos="0.004 0.030 0"/>
+
+          <body name="f100_left1" pos="0.010 0.060 0.0" quat="0.99996129 0.00000000 0.00000000 -0.00879889">
+            <inertial pos="-0.006512 0.009011 -0.001614" mass="0.02495" fullinertia="0.00000888 0.00000303 0.00001071 -0.00000350 -0.00000000 -0.00000001"/>
+            <joint name="f100_left1_joint" range="-1.0 0.2"/>
+            <geom name="f100_left1_vis" class="f100_visual" mesh="f100_left1_mesh" pos="-0.047000 -0.013000 0.044000" quat="0.50000000 0.50000000 0.50000000 0.50000000" material="f100_pad"/>
+            <geom name="f100_left1_pad_col" class="f100_collision" type="box" size="0.0065 0.0145 0.0070" pos="0.002566 0.032700 -0.001600"/>
+            <geom name="f100_left1_arm_col" class="f100_collision" type="box" size="0.009 0.018 0.006" pos="-0.009 0.004 -0.002" quat="0.96592583 0 0 -0.25881905"/>
+          </body>
+        </body>
+
+        <body name="f100_left2" pos="-0.0445 -0.004 -0.020" quat="0.99996129 0.00000000 0.00000000 0.00879889">
+          <inertial pos="0.003051 0.032883 -0.000500" mass="0.00971" fullinertia="0.00000325 0.00000038 0.00000356 -0.00000077 0.00000000 0.00000000"/>
+          <joint name="f100_left2_joint" range="-0.2 1.0"/>
+          <geom name="f100_left2_vis" class="f100_visual" mesh="f100_left2_mesh" pos="0.000000 0.030000 0.004000" quat="0.00000000 0.70710678 0.70710678 0.00000000" material="f100_link"/>
+          <geom name="f100_left2_col" class="f100_collision" type="box" size="0.007 0.031 0.0035" pos="0.004 0.030 0"/>
+        </body>
+
+        <!-- Right 4-bar finger assembly -->
+        <body name="f100_right3" pos="0.018 0.015 -0.0212" quat="0.99996129 0.00000000 0.00000000 -0.00879889">
+          <inertial pos="-0.000630 0.017136 0.000448" mass="0.02553" fullinertia="0.00001198 0.00000223 0.00001397 0.00000134 0.00000000 -0.00000002"/>
+          <joint name="f100_right3_joint" range="-0.880005 0"/>
+          <geom name="f100_right3_vis" class="f100_visual" mesh="f100_right3_mesh" pos="-0.014000 -0.029000 0.004000" quat="0.00000000 0.70710678 -0.70710678 -0.00000000" material="f100_link"/>
+          <geom name="f100_right3_col" class="f100_collision" type="box" size="0.011 0.034 0.004" pos="-0.004 0.030 0"/>
+
+          <body name="f100_right1" pos="-0.010 0.061 0.001" quat="0.99996129 0.00000000 0.00000000 0.00879889">
+            <inertial pos="0.006512 0.009011 -0.001677" mass="0.02495" fullinertia="0.00000888 0.00000303 0.00001071 0.00000350 -0.00000000 0.00000001"/>
+            <joint name="f100_right1_joint" range="-0.2 1.0"/>
+            <geom name="f100_right1_vis" class="f100_visual" mesh="f100_right1_mesh" pos="0.047000 -0.013000 -0.047291" quat="-0.50000000 0.50000000 0.50000000 -0.50000000" material="f100_pad"/>
+            <geom name="f100_right1_pad_col" class="f100_collision" type="box" size="0.0065 0.0145 0.0070" pos="-0.002566 0.032700 -0.001600"/>
+            <geom name="f100_right1_arm_col" class="f100_collision" type="box" size="0.009 0.018 0.006" pos="0.009 0.004 -0.002" quat="0.96592583 0 0 0.25881905"/>
+          </body>
+        </body>
+
+        <body name="f100_right2" pos="0.0442 -0.004 -0.020" quat="0.99996129 0.00000000 0.00000000 -0.00879889">
+          <inertial pos="-0.003051 0.032883 -0.000500" mass="0.00971" fullinertia="0.00000325 0.00000038 0.00000356 0.00000077 0.00000000 -0.00000000"/>
+          <joint name="f100_right2_joint" range="-1.0 0.2"/>
+          <geom name="f100_right2_vis" class="f100_visual" mesh="f100_right2_mesh" pos="0.000000 0.030000 -0.005000" quat="0.70710678 0.00000000 0.00000000 0.70710678" material="f100_link"/>
+          <geom name="f100_right2_col" class="f100_collision" type="box" size="0.007 0.031 0.0035" pos="-0.004 0.030 0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="f100_left2_joint"  joint2="f100_driver" polycoef="0 1 0 0 0"  solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    <joint joint1="f100_left1_joint"  joint2="f100_driver" polycoef="0 -1 0 0 0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    <joint joint1="f100_right3_joint" joint2="f100_driver" polycoef="0 -1 0 0 0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    <joint joint1="f100_right2_joint" joint2="f100_driver" polycoef="0 -1 0 0 0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    <joint joint1="f100_right1_joint" joint2="f100_driver" polycoef="0 1 0 0 0"  solref="0.004 1" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+  <contact>
+    <exclude body1="f100_mount" body2="f100_base"/>
+    <exclude body1="f100_base" body2="f100_left3"/>
+    <exclude body1="f100_base" body2="f100_left2"/>
+    <exclude body1="f100_base" body2="f100_left1"/>
+    <exclude body1="f100_base" body2="f100_right3"/>
+    <exclude body1="f100_base" body2="f100_right2"/>
+    <exclude body1="f100_base" body2="f100_right1"/>
+    <exclude body1="f100_left3" body2="f100_left1"/>
+    <exclude body1="f100_left2" body2="f100_left1"/>
+    <exclude body1="f100_left3" body2="f100_left2"/>
+    <exclude body1="f100_right3" body2="f100_right1"/>
+    <exclude body1="f100_right2" body2="f100_right1"/>
+    <exclude body1="f100_right3" body2="f100_right2"/>
+    <exclude body1="f100_left1" body2="f100_right1"/>
+    <exclude body1="f100_left3" body2="f100_right3"/>
+  </contact>
+
+  <tendon>
+    <!-- Normalized 0..1 opening: 0 = 0 mm closed, 1 = 100 mm open -->
+    <fixed name="f100_opening">
+      <joint joint="f100_driver" coef="1.13635718"/>
+    </fixed>
+  </tendon>
+
+  <actuator>
+    <!-- Force-limited position actuator: ctrl 0..1 maps to 0..100 mm stroke -->
+    <position name="act_f100" tendon="f100_opening" ctrlrange="0 1" kp="80" kv="3"
+              forcelimited="true" forcerange="-8 8"/>
+  </actuator>
+
+  <keyframe>
+    <key name="closed" qpos="0 0 0 0 0 0" ctrl="0"/>
+    <key name="half_open" qpos="0.440003 0.440003 -0.440003 -0.440003 -0.440003 0.440003" ctrl="0.5"/>
+    <key name="open_100mm" qpos="0.880005 0.880005 -0.880005 -0.880005 -0.880005 0.880005" ctrl="1.0"/>
+  </keyframe>
+</mujoco>
