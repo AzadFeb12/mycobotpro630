@@ -1,0 +1,90 @@
+{
+  "description": "Board-anchored 2D->3D calibration for myCobot Pro 630 + DECXIN top camera.",
+  "board_hole_pitch_m": 0.025,
+  "top_fovy_deg": 52.0,
+  "cube_visual_top_offset_m": 0.012,
+  "cube_edge_m": 0.03,
+  "surface_heights_m": {
+    "table": 0.015,
+    "cardboard_box": 0.059
+  },
+  "board_to_world_2d": {
+    "model": "rigid_2d",
+    "matrix_2x2": [
+      [
+        0.9999464936480186,
+        -0.010344556106135822
+      ],
+      [
+        0.010344556106135716,
+        0.9999464936480187
+      ]
+    ],
+    "translation_2": [
+      0.6970869609909931,
+      -0.2514603102978168
+    ]
+  },
+  "validation_metrics": {
+    "total_valid_demos": 29,
+    "inlier_demos": 29,
+    "loocv_rigid_mean_mm": 5.6,
+    "loocv_affine_mean_mm": 4.86,
+    "chosen_loocv_mean_mm": 5.6,
+    "chosen_loocv_median_mm": 5.69,
+    "chosen_loocv_max_mm": 15.58,
+    "surface_classifier_accuracy": 1.0
+  },
+  "workspace_limits_mm": {
+    "x_min": 150.0,
+    "x_max": 520.0,
+    "y_min": -240.0,
+    "y_max": 220.0,
+    "min_tcp_z": 12.0,
+    "max_tcp_z": 420.0
+  },
+  "gripper": {
+    "id": 14,
+    "open_percent": 100,
+    "close_percent": 0,
+    "torque_percent": 50,
+    "speed_percent": 50,
+    "max_opening_mm": 84.0,
+    "usable_finger_length_mm": 42.0,
+    "grasp_margin_mm": 18.0,
+    "min_clamped_opening_percent": 3,
+    "max_clamped_opening_percent": 96
+  },
+  "stereo": {
+    "video_size": "3840x1080",
+    "fps": 30,
+    "min_ncc": 0.45
+  },
+  "robot": {
+    "host": "192.168.1.159",
+    "port": 5001,
+    "default_speed_roboflow": 200,
+    "home_angles_deg": [
+      -44.3,
+      -117.07,
+      109.51,
+      -82.15,
+      -89.54,
+      115.91
+    ]
+  },
+  "static_top_camera": {
+    "pos": [
+      0.40571078019872664,
+      0.0027180585011315414,
+      0.9248021316958478
+    ],
+    "quat_wxyz": [
+      0.7729731286859232,
+      0.014625693292959863,
+      -0.011825568806200028,
+      -0.6341599067645362
+    ],
+    "fovy": 48.0
+  }
+}
