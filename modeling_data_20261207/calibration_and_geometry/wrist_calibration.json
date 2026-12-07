@@ -1,0 +1,65 @@
+{
+  "description": "Rigid flange->wrist hand-eye calibration solved from 80 Pro 630 demonstrations (100% immune to TOP/SIDE camera remounting).",
+  "image_width": 1280,
+  "image_height": 720,
+  "focal_px": 627.3752,
+  "cx_px": 653.1806,
+  "cy_px": 400.6275,
+  "R_flange_cam": [
+    [
+      0.91441951,
+      -0.40473891,
+      -0.00483519
+    ],
+    [
+      0.40458329,
+      0.91429812,
+      -0.01926965
+    ],
+    [
+      0.01221999,
+      0.01566431,
+      0.99980263
+    ]
+  ],
+  "t_flange_cam_m": [
+    0.015293,
+    -0.060277,
+    0.058189
+  ],
+  "visual_top_offset_m": 0.012,
+  "home_flange_pose_mm_deg": [
+    230.647,
+    -101.545,
+    425.985,
+    -179.719,
+    0.477,
+    -70.211
+  ],
+  "H_home_uv_to_xy_m": [
+    [
+      -3.12418e-05,
+      -0.0005589757,
+      0.5456458283
+    ],
+    [
+      -0.0005527708,
+      3.1841e-05,
+      0.2589102933
+    ],
+    [
+      2.45591e-05,
+      -2.03165e-05,
+      1.0
+    ]
+  ],
+  "metrics": {
+    "num_observations": 271,
+    "num_episodes": 80,
+    "home_homography_loocv_mean_mm": 0.56,
+    "home_homography_loocv_max_mm": 2.57,
+    "handeye_all_mean_mm": 2.13,
+    "handeye_all_median_mm": 1.61,
+    "handeye_home_mean_mm": 0.89
+  }
+}
