@@ -1,0 +1,261 @@
+<mujoco model="mycobot_pro630_f100_real_tabletop">
+  <!-- ========================================================================
+       Elephant Robotics myCobot Pro 630 (6-DoF Collaborative Robot Arm)
+       Source meshes  : official SolidWorks STL from elephantrobotics/mycobot_ros
+       Kinematics     : exact match to pro630.urdf & RoboFlow MDH:
+                        a=[0, 0, 269, 266, 0, 0] mm, d=[205, 0, 0, 88, 95, 53] mm
+       Joint zero ref : upright CAD pose (q_rf_deg = rad2deg(qpos) + [0,-90,0,-90,0,0])
+       Total arm mass : 7.224 kg
+       ======================================================================== -->
+  <compiler angle="radian" meshdir="."/>
+
+  <option integrator="implicitfast" cone="elliptic"/>
+
+  <size nkey="3"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+  </visual>
+
+  <default>
+    <default class="pro630">
+      <joint armature="0.02" damping="0.8" frictionloss="0.05" limited="true"/>
+      <default class="pro630_visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0"/>
+      </default>
+      <default class="pro630_collision">
+        <geom group="3" friction="0.8 0.01 0.001" rgba="0.85 0.35 0.2 0.35" density="0"/>
+      </default>
+      <default class="pro630_base_act">
+        <general forcelimited="true" forcerange="-80 80" input="pos" biastype="affine" gainprm="600" biasprm="0 -600 -30"/>
+      </default>
+      <default class="pro630_wrist_act">
+        <general forcelimited="true" forcerange="-28 28" input="pos" biastype="affine" gainprm="250" biasprm="0 -250 -12"/>
+      </default>
+    </default>
+    <default class="f100/main">
+      <default class="f100/f100">
+        <joint armature="0.002" damping="0.05" frictionloss="0.005" limited="true"/>
+        <default class="f100/f100_visual">
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0"/>
+        </default>
+        <default class="f100/f100_collision">
+          <geom condim="4" group="3" friction="1.2 0.02 0.002" solref="0.008" solimp="0.95 0.99" rgba="0.2 0.75 0.85 0.35" density="0"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" name="skybox" builtin="gradient" rgb1="0.22 0.52 0.88" rgb2="0.74 0.88 0.99" width="512" height="3072"/>
+    <texture type="2d" colorspace="auto" name="floor_checker" builtin="checker" mark="edge" rgb1="0.24 0.27 0.31" rgb2="0.36 0.39 0.44" markrgb="0.48 0.52 0.58" width="512" height="512"/>
+    <texture type="2d" colorspace="linear" name="breadboard_tex" file="assets/scene/breadboard_25mm.png"/>
+    <material name="pro630_carbon" specular="0.35" rgba="0.16 0.17 0.19 1"/>
+    <material name="pro630_body" specular="0.3" shininess="0.4" rgba="0.93 0.94 0.96 1"/>
+    <material name="pro630_joint_cap" specular="0.4" rgba="0.22 0.24 0.28 1"/>
+    <material name="pro630_flange" specular="0.6" shininess="0.7" rgba="0.72 0.74 0.78 1"/>
+    <material name="f100/f100_bracket" specular="0.4" rgba="0.18 0.19 0.22 1"/>
+    <material name="f100/f100_shell" specular="0.25" shininess="0.35" rgba="0.94 0.94 0.96 1"/>
+    <material name="f100/f100_link" shininess="0.6" rgba="0.76 0.78 0.82 1"/>
+    <material name="f100/f100_pad" specular="0.15" shininess="0.2" rgba="0.16 0.17 0.2 1"/>
+    <material name="floor_mat" texture="floor_checker" texrepeat="2 2" texuniform="true" reflectance="0.08"/>
+    <material name="breadboard_mat" texture="breadboard_tex" specular="0.55" shininess="0.65" reflectance="0.12"/>
+    <material name="desk_white_mat" specular="0.25" shininess="0.35" rgba="0.9 0.91 0.92 1"/>
+    <material name="estop_yellow_mat" specular="0.25" shininess="0.3" rgba="0.9 0.78 0.14 1"/>
+    <material name="estop_red_mat" specular="0.3" shininess="0.4" rgba="0.82 0.14 0.12 1"/>
+    <material name="blue_cube_mat" specular="0.25" shininess="0.3" rgba="0.12 0.42 0.88 1"/>
+    <material name="tennis_ball_mat" specular="0.08" shininess="0.1" rgba="0.78 0.88 0.18 1"/>
+    <mesh name="base_link" file="assets/arm/base_link.STL"/>
+    <mesh name="J1_Link" file="assets/arm/J1_Link.STL"/>
+    <mesh name="J2_Link" file="assets/arm/J2_Link.STL"/>
+    <mesh name="J3_Link" file="assets/arm/J3_Link.STL"/>
+    <mesh name="J4_Link" file="assets/arm/J4_Link.STL"/>
+    <mesh name="J5_Link" file="assets/arm/J5_Link.STL"/>
+    <mesh name="J6_Link" file="assets/arm/J6_Link.STL"/>
+    <mesh name="f100/f100_conn" file="assets/f100/mygripper_f100_connection.stl"/>
+    <mesh name="f100/f100_base_mesh" file="assets/f100/pro_gripper_base.stl"/>
+    <mesh name="f100/f100_left1_mesh" file="assets/f100/pro_gripper_left1.stl"/>
+    <mesh name="f100/f100_left2_mesh" file="assets/f100/pro_gripper_left2.stl"/>
+    <mesh name="f100/f100_left3_mesh" file="assets/f100/pro_gripper_left3.stl"/>
+    <mesh name="f100/f100_right1_mesh" file="assets/f100/pro_gripper_right1.stl"/>
+    <mesh name="f100/f100_right2_mesh" file="assets/f100/pro_gripper_right2.stl"/>
+    <mesh name="f100/f100_right3_mesh" file="assets/f100/pro_gripper_right3.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="optical_breadboard" size="0.3 0.3 0.01" pos="0.35 -0.04 -0.01" quat="0.999987 0 0 0.00517235" type="box" condim="4" friction="0.85 0.015 0.002" solref="0.006" solimp="0.95 0.99" material="breadboard_mat"/>
+    <geom name="base_support_plate" size="0.13 0.3 0.01" pos="-0.08 -0.04 -0.01" type="box" friction="0.85 0.015 0.002" material="breadboard_mat"/>
+    <geom name="right_desk_surface" size="0.45 0.35 0.015" pos="0.28 0.61 -0.025" type="box" friction="0.8 0.015 0.002" material="desk_white_mat"/>
+    <geom name="floor" size="4 4 0.05" pos="0 0 -0.75" type="plane" material="floor_mat"/>
+    <camera name="top" quat="0.684307 0.0256815 -0.000284761 0.728741" pos="0.288691 -0.031036 0.718725" fovy="51.8148"/>
+    <camera name="side" quat="0.578643 0.291143 0.340077 0.68173" pos="0.676196 0.029592 0.160027" fovy="58.4472"/>
+    <camera name="overview_iso" quat="0.806721 0.410854 0.192754 0.378477" pos="1.15 -0.95 0.95"/>
+    <light name="overhead_key" pos="0.35 0 1.45" diffuse="0.78 0.78 0.76" specular="0.35 0.35 0.35"/>
+    <light name="front_fill" castshadow="false" pos="0.85 -0.45 0.95" dir="-0.55347 0.352208 -0.754732" diffuse="0.38 0.4 0.44" specular="0.15 0.15 0.15"/>
+    <body name="base_link" childclass="pro630">
+      <inertial pos="-0.016134 -0.000162 0.055424" quat="0.625635 0.321283 0.325241 0.63212" mass="1.658" diaginertia="0.00526496 0.00442864 0.00357194"/>
+      <geom name="base_vis" class="pro630_visual" pos="0 0 0" quat="1 0 0 0" material="pro630_body" mesh="base_link"/>
+      <geom name="base_col_cyl" class="pro630_collision" size="0.062 0.079" pos="0 0 0.079" type="cylinder"/>
+      <geom name="base_col_plug" class="pro630_collision" size="0.024 0.032 0.025" pos="-0.076 0 0.025" type="box"/>
+      <body name="j1_link" pos="0 0 0.1605">
+        <inertial pos="-1e-06 0.01446 0.038109" quat="0.765319 0.643651 -0.000124982 0.000105889" mass="1.567" diaginertia="0.00118092 0.00116103 0.000791439"/>
+        <joint name="joint1" range="-3.14159 3.14159"/>
+        <geom name="j1_vis" class="pro630_visual" quat="1 0 0 0" material="pro630_body" mesh="J1_Link"/>
+        <geom name="j1_col" class="pro630_collision" size="0.035 0.039" pos="0 0 0.039" type="cylinder"/>
+        <geom name="j1_col_side" class="pro630_collision" size="0.035 0.028" pos="0 0.03 0.0445" quat="0.707107 0.707107 0 0" type="cylinder"/>
+        <body name="j2_link" pos="0 0.0605 0.0445">
+          <inertial pos="-5e-06 0.03412 0.134619" quat="0.706719 0.000163509 -0.000146089 0.707495" mass="0.772" diaginertia="0.007302 0.00728371 0.000449939"/>
+          <joint name="joint2" range="-3.14159 3.14159" axis="0 1 0"/>
+          <geom name="j2_vis" class="pro630_visual" pos="0 0 0" quat="1 0 0 0" material="pro630_body" mesh="J2_Link"/>
+          <geom name="j2_col" class="pro630_collision" size="0.035 0.1345" pos="0 0.033 0.1345" quat="0 1 0 0" type="capsule"/>
+          <body name="j3_link" pos="0 -0.0005 0.269">
+            <inertial pos="1e-06 -0.056009 0.119152" quat="0.999611 -0.0278996 5.50378e-05 0.00058365" mass="2.385" diaginertia="0.0314638 0.0310109 0.00159191"/>
+            <joint name="joint3" range="-2.61799 2.61799" axis="0 1 0"/>
+            <geom name="j3_vis" class="pro630_visual" material="pro630_body" mesh="J3_Link"/>
+            <geom name="j3_col" class="pro630_collision" size="0.034 0.133" pos="0 -0.056 0.133" quat="0 1 0 0" type="capsule"/>
+            <body name="j4_link" pos="0 -0.0105 0.266">
+              <inertial pos="0 0.032564 0.013942" quat="0.702022 0.0846504 -0.0846504 0.702022" mass="0.562" diaginertia="0.000331906 0.00032265 0.000197124"/>
+              <joint name="joint4" range="-2.96706 2.96706" axis="0 1 0"/>
+              <geom name="j4_vis" class="pro630_visual" quat="1 0 0 0" material="pro630_body" mesh="J4_Link"/>
+              <geom name="j4_col_ax" class="pro630_collision" size="0.03 0.033" pos="0 0.033 0" quat="0.707107 0.707107 0 0" type="cylinder"/>
+              <geom name="j4_col_up" class="pro630_collision" size="0.03 0.027" pos="0 0.0385 0.027" type="cylinder"/>
+              <body name="j5_link" pos="0 0.0385 0.054" quat="0 0 0 1">
+                <inertial pos="0 0.0013 0.035904" quat="0.770063 0.637968 0.000157631 -0.000230924" mass="0.228" diaginertia="0.00034524 0.000306605 0.000227535"/>
+                <joint name="joint5" range="-2.93215 2.93215"/>
+                <geom name="j5_vis" class="pro630_visual" quat="1 0 0 0" material="pro630_body" mesh="J5_Link"/>
+                <geom name="j5_col" class="pro630_collision" size="0.03 0.035" pos="0 0 0.035" type="cylinder"/>
+                <geom name="j5_col_w" class="pro630_collision" size="0.03 0.022" pos="0 -0.021 0.041" quat="0.707107 0.707107 0 0" type="cylinder"/>
+                <body name="j6_link" pos="0 -0.043 0.041">
+                  <inertial pos="0 -0.004522 -0.000194" quat="0.707358 0 0 0.706855" mass="0.052" diaginertia="2.943e-05 1.536e-05 1.507e-05"/>
+                  <joint name="joint6" range="-3.03687 3.03687" axis="0 -1 0"/>
+                  <geom name="j6_vis" class="pro630_visual" quat="1 0 0 0" material="pro630_body" mesh="J6_Link"/>
+                  <geom name="j6_col" class="pro630_collision" size="0.03 0.0075" pos="0 -0.0025 0" quat="0.707107 0.707107 0 0" type="cylinder"/>
+                  <site name="flange" pos="0 -0.01 0" quat="0.707107 0.707107 0 0" group="4" rgba="1 0.2 0.2 1"/>
+                  <frame name="f100_flange_frame" pos="0 -0.01 0" quat="0.707107 0.707107 0 0">
+                    <body name="f100/f100_mount" childclass="f100/f100">
+                      <inertial pos="0 0.002463 0.00497" quat="0.513805 0.485803 -0.485803 0.513805" mass="0.035" diaginertia="2.47532e-05 1.515e-05 1.09768e-05"/>
+                      <geom name="f100/f100_conn_vis" class="f100/f100_visual" pos="0.03 -0.031 0.00365" quat="0.707107 0 0 0.707107" material="f100/f100_bracket" mesh="f100/f100_conn"/>
+                      <geom name="f100/f100_conn_col" class="f100/f100_collision" size="0.03 0.004" pos="0 0 0.004" type="cylinder"/>
+                      <camera name="wrist" quat="-0.00892679 0.97833 0.206812 0.00435827" pos="0.015293 -0.060277 0.058189" fovy="55.1064"/>
+                      <body name="f100/f100_base" pos="0 0.003 0.04005" quat="0 0 0.707107 0.707107">
+                        <inertial pos="-0.000343 0.007807 -0.003447" quat="0.16556 0.705469 0.16719 0.668543" mass="0.22406" diaginertia="0.00020634 0.000189665 0.000170004"/>
+                        <geom name="f100/f100_base_vis" class="f100/f100_visual" pos="-0.107 0.012 0" quat="0.5 0.5 0.5 0.5" material="f100/f100_shell" mesh="f100/f100_base_mesh"/>
+                        <geom name="f100/f100_base_col" class="f100/f100_collision" size="0.048 0.038 0.03" pos="0 0.01 0" type="box"/>
+                        <site name="f100/tcp" size="0.004" pos="0 0.11425 -0.02175" quat="0.707107 -0.707107 0 0" group="4" rgba="0.15 0.9 0.3 1"/>
+                        <body name="f100/f100_left3" pos="-0.018 0.016 -0.02" quat="0.999961 0 0 0.00879889">
+                          <inertial pos="0.000983 0.019489 -0.000566" quat="0.535788 0.459061 -0.535138 0.464566" mass="0.02108" diaginertia="1.21204e-05 1.04556e-05 1.85399e-06"/>
+                          <joint name="f100/f100_driver" range="0 0.880005"/>
+                          <geom name="f100/f100_left3_vis" class="f100/f100_visual" pos="0 -0.03 0.012" quat="-0.5 0.5 -0.5 0.5" material="f100/f100_link" mesh="f100/f100_left3_mesh"/>
+                          <geom name="f100/f100_left3_col" class="f100/f100_collision" size="0.011 0.034 0.004" pos="0.004 0.03 0" type="box"/>
+                          <body name="f100/f100_left1" pos="0.01 0.06 0" quat="0.999961 0 0 -0.00879889">
+                            <inertial pos="-0.006512 0.009011 -0.001614" quat="0.600377 0.386314 -0.592661 0.37291" mass="0.02495" diaginertia="1.07101e-05 1.05162e-05 1.39367e-06"/>
+                            <joint name="f100/f100_left1_joint" range="-1 0.2"/>
+                            <geom name="f100/f100_left1_vis" class="f100/f100_visual" pos="-0.047 -0.013 0.044" quat="0.5 0.5 0.5 0.5" material="f100/f100_pad" mesh="f100/f100_left1_mesh"/>
+                            <geom name="f100/f100_left1_pad_col" class="f100/f100_collision" size="0.0065 0.0145 0.007" pos="0.002566 0.0327 -0.0016" type="box"/>
+                            <geom name="f100/f100_left1_arm_col" class="f100/f100_collision" size="0.009 0.018 0.006" pos="-0.009 0.004 -0.002" quat="0.965926 0 0 -0.258819" type="box"/>
+                          </body>
+                        </body>
+                        <body name="f100/f100_left2" pos="-0.0445 -0.004 -0.02" quat="0.999961 0 0 0.00879889">
+                          <inertial pos="0.003051 0.032883 -0.0005" quat="0.55762 0.43481 -0.55762 0.43481" mass="0.00971" diaginertia="3.56e-06 3.44353e-06 1.86465e-07"/>
+                          <joint name="f100/f100_left2_joint" range="-0.2 1"/>
+                          <geom name="f100/f100_left2_vis" class="f100/f100_visual" pos="0 0.03 0.004" quat="0 0.707107 0.707107 0" material="f100/f100_link" mesh="f100/f100_left2_mesh"/>
+                          <geom name="f100/f100_left2_col" class="f100/f100_collision" size="0.007 0.031 0.0035" pos="0.004 0.03 0" type="box"/>
+                        </body>
+                        <body name="f100/f100_right3" pos="0.018 0.015 -0.0212" quat="0.999961 0 0 -0.00879889">
+                          <inertial pos="-0.00063 0.017136 0.000448" quat="0.46459 0.53248 -0.466151 0.532283" mass="0.02553" diaginertia="1.397e-05 1.21608e-05 2.04916e-06"/>
+                          <joint name="f100/f100_right3_joint" range="-0.880005 0"/>
+                          <geom name="f100/f100_right3_vis" class="f100/f100_visual" pos="-0.014 -0.029 0.004" quat="0 0.707107 -0.707107 0" material="f100/f100_link" mesh="f100/f100_right3_mesh"/>
+                          <geom name="f100/f100_right3_col" class="f100/f100_collision" size="0.011 0.034 0.004" pos="-0.004 0.03 0" type="box"/>
+                          <body name="f100/f100_right1" pos="-0.01 0.061 0.001" quat="0.999961 0 0 0.00879889">
+                            <inertial pos="0.006512 0.009011 -0.001677" quat="0.386314 0.600377 -0.37291 0.592661" mass="0.02495" diaginertia="1.07101e-05 1.05162e-05 1.39367e-06"/>
+                            <joint name="f100/f100_right1_joint" range="-0.2 1"/>
+                            <geom name="f100/f100_right1_vis" class="f100/f100_visual" pos="0.047 -0.013 -0.047291" quat="-0.5 0.5 0.5 -0.5" material="f100/f100_pad" mesh="f100/f100_right1_mesh"/>
+                            <geom name="f100/f100_right1_pad_col" class="f100/f100_collision" size="0.0065 0.0145 0.007" pos="-0.002566 0.0327 -0.0016" type="box"/>
+                            <geom name="f100/f100_right1_arm_col" class="f100/f100_collision" size="0.009 0.018 0.006" pos="0.009 0.004 -0.002" quat="0.965926 0 0 0.258819" type="box"/>
+                          </body>
+                        </body>
+                        <body name="f100/f100_right2" pos="0.0442 -0.004 -0.02" quat="0.999961 0 0 -0.00879889">
+                          <inertial pos="-0.003051 0.032883 -0.0005" quat="0.43481 0.55762 -0.43481 0.55762" mass="0.00971" diaginertia="3.56e-06 3.44353e-06 1.86465e-07"/>
+                          <joint name="f100/f100_right2_joint" range="-1 0.2"/>
+                          <geom name="f100/f100_right2_vis" class="f100/f100_visual" pos="0 0.03 -0.005" quat="0.707107 0 0 0.707107" material="f100/f100_link" mesh="f100/f100_right2_mesh"/>
+                          <geom name="f100/f100_right2_col" class="f100/f100_collision" size="0.007 0.031 0.0035" pos="-0.004 0.03 0" type="box"/>
+                        </body>
+                      </body>
+                    </body>
+                  </frame>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="estop_box" pos="0.065 0.165 0">
+      <geom name="estop_housing" size="0.034 0.034 0.028" pos="0 0 0.028" type="box" material="estop_yellow_mat"/>
+      <geom name="estop_button" size="0.018 0.012" pos="0 0 0.068" type="cylinder" material="estop_red_mat"/>
+    </body>
+    <body name="blue_cube" pos="0.32 0.06 0.015">
+      <joint name="blue_cube_free" type="free"/>
+      <geom name="blue_cube_geom" size="0.015 0.015 0.015" type="box" condim="4" friction="1.2 0.02 0.002" solref="0.008" solimp="0.95 0.99" mass="0.04" material="blue_cube_mat"/>
+    </body>
+    <body name="tennis_ball" pos="0.36 -0.1 0.033">
+      <joint name="tennis_ball_free" type="free"/>
+      <geom name="tennis_ball_geom" size="0.033" condim="6" friction="0.95 0.015 0.005" solref="0.01" solimp="0.92 0.98" mass="0.058" material="tennis_ball_mat"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="j1_link"/>
+    <exclude body1="j1_link" body2="j2_link"/>
+    <exclude body1="j2_link" body2="j3_link"/>
+    <exclude body1="j3_link" body2="j4_link"/>
+    <exclude body1="j4_link" body2="j5_link"/>
+    <exclude body1="j5_link" body2="j6_link"/>
+    <exclude body1="j4_link" body2="j6_link"/>
+    <exclude body1="f100/f100_mount" body2="f100/f100_base"/>
+    <exclude body1="f100/f100_base" body2="f100/f100_left3"/>
+    <exclude body1="f100/f100_base" body2="f100/f100_left2"/>
+    <exclude body1="f100/f100_base" body2="f100/f100_left1"/>
+    <exclude body1="f100/f100_base" body2="f100/f100_right3"/>
+    <exclude body1="f100/f100_base" body2="f100/f100_right2"/>
+    <exclude body1="f100/f100_base" body2="f100/f100_right1"/>
+    <exclude body1="f100/f100_left3" body2="f100/f100_left1"/>
+    <exclude body1="f100/f100_left1" body2="f100/f100_left2"/>
+    <exclude body1="f100/f100_left3" body2="f100/f100_left2"/>
+    <exclude body1="f100/f100_right3" body2="f100/f100_right1"/>
+    <exclude body1="f100/f100_right1" body2="f100/f100_right2"/>
+    <exclude body1="f100/f100_right3" body2="f100/f100_right2"/>
+    <exclude body1="f100/f100_left1" body2="f100/f100_right1"/>
+    <exclude body1="f100/f100_left3" body2="f100/f100_right3"/>
+    <exclude body1="j6_link" body2="f100/f100_mount"/>
+    <exclude body1="j5_link" body2="f100/f100_mount"/>
+  </contact>
+
+  <tendon>
+    <fixed name="f100/f100_opening">
+      <joint joint="f100/f100_driver" coef="1.13636"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="f100/f100_left2_joint" joint2="f100/f100_driver" solref="0.004" solimp="0.95 0.99"/>
+    <joint joint1="f100/f100_left1_joint" joint2="f100/f100_driver" polycoef="0 -1 0 0 0" solref="0.004" solimp="0.95 0.99"/>
+    <joint joint1="f100/f100_right3_joint" joint2="f100/f100_driver" polycoef="0 -1 0 0 0" solref="0.004" solimp="0.95 0.99"/>
+    <joint joint1="f100/f100_right2_joint" joint2="f100/f100_driver" polycoef="0 -1 0 0 0" solref="0.004" solimp="0.95 0.99"/>
+    <joint joint1="f100/f100_right1_joint" joint2="f100/f100_driver" solref="0.004" solimp="0.95 0.99"/>
+  </equality>
+
+  <actuator>
+    <general name="act_joint1" class="pro630_base_act" joint="joint1" ctrlrange="-3.14159 3.14159"/>
+    <general name="act_joint2" class="pro630_base_act" joint="joint2" ctrlrange="-3.14159 3.14159"/>
+    <general name="act_joint3" class="pro630_base_act" joint="joint3" ctrlrange="-2.61799 2.61799"/>
+    <general name="act_joint4" class="pro630_wrist_act" joint="joint4" ctrlrange="-2.96706 2.96706"/>
+    <general name="act_joint5" class="pro630_wrist_act" joint="joint5" ctrlrange="-2.93215 2.93215"/>
+    <general name="act_joint6" class="pro630_wrist_act" joint="joint6" ctrlrange="-3.03687 3.03687"/>
+    <general name="f100/act_f100" tendon="f100/f100_opening" ctrlrange="0 1" forcelimited="true" forcerange="-8 8" input="pos" biastype="affine" gainprm="80" biasprm="0 -80 -3"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home_real" qpos="-0.773181 -0.472461 1.91131 0.137008 -1.56277 2.02301 0.880005 0.880005 -0.880005 -0.880005 -0.880005 0.880005 0.32 0.06 0.015 1 0 0 0 0.36 -0.1 0.033 1 0 0 0" ctrl="-0.773181 -0.472461 1.91131 0.137008 -1.56277 2.02301 1"/>
+  </keyframe>
+</mujoco>
